@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", Inter, system-ui, sans-serif;
+  --font-sans: Inter, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --studio-bg: #f5f7fa;
+  --studio-surface: #ffffff;
+  --studio-surface-2: #eef2f6;
+  --studio-border: rgba(15, 23, 42, 0.1);
+  --studio-border-strong: rgba(15, 23, 42, 0.2);
+  --studio-ink: #09090b;
+  --studio-muted: #475569;
+  --studio-subtle: #64748b;
+  --studio-grid: rgba(15, 23, 42, 0.055);
+  --studio-accent: #0891b2;
+  --studio-accent-2: #4f46e5;
+  --studio-glow: rgba(8, 145, 178, 0.14);
+}
+
+.dark {
+  --studio-bg: #09090b;
+  --studio-surface: #111115;
+  --studio-surface-2: #18181e;
+  --studio-border: rgba(255, 255, 255, 0.08);
+  --studio-border-strong: rgba(255, 255, 255, 0.18);
+  --studio-ink: #f4f4f5;
+  --studio-muted: #a1a1aa;
+  --studio-subtle: #71717a;
+  --studio-grid: rgba(255, 255, 255, 0.038);
+  --studio-accent: #22d3ee;
+  --studio-accent-2: #818cf8;
+  --studio-glow: rgba(34, 211, 238, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--studio-bg);
+  color: var(--studio-ink);
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--studio-bg);
+  color: var(--studio-ink);
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-spec {
+  font-family: var(--font-mono);
+}
+
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, var(--studio-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--studio-grid) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.blueprint-grid-fine {
+  background-image:
+    linear-gradient(to right, var(--studio-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--studio-grid) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.studio-card {
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.studio-card:hover {
+  border-color: var(--studio-border-strong);
+}
+
+/* Cursor-reactive specular hairline spotlight */
+.spotlight-card {
+  position: relative;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(34, 211, 238, 0.42),
+    rgba(99, 102, 241, 0.16) 35%,
+    transparent 65%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.print-only {
+  display: none;
+}
+
+@media print {
+  .print-only {
+    display: flex !important;
+  }
+}
+
+/* Glass shimmer button (ThreeUI inspired) */
+@keyframes wc-beam {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(220%) skewX(-18deg); }
+}
+
+.glass-shader-btn {
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(14px);
+}
+.glass-shader-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+.glass-shader-btn:hover::after {
+  animation: wc-beam 0.85s ease forwards;
+}
+
+/* Animated connector flow */
+@keyframes wc-dash {
+  to { stroke-dashoffset: -28; }
+}
+.flow-connector-animated {
+  stroke-dasharray: 6 8;
+  animation: wc-dash 1.2s linear infinite;
+}
+
+/* X-Ray spec outline mode */
+.xray-active [data-spec-box] {
+  outline: 1px dashed rgba(34, 211, 238, 0.65) !important;
+  outline-offset: -1px;
+}
+
+/* ThreeUI container safety */
+.threeui-mount {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.threeui-mount > * {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-connector-animated {
+    animation: none;
+  }
+  .glass-shader-btn:hover::after {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}
